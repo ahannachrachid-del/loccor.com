@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOCCOR.COM – تأجير سيارات بالمغرب | Location de Voitures au Maroc</title>
+    <meta name="description" content="LOCCOR – أفضل منصة لتأجير السيارات في المغرب. أكثر من 150 وكالة موثوقة. حجز فوري وإلغاء مجاني.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        carbone: '#0f0f0f',
+                        carboneLight: '#1a1a1a',
+                        carboneMid: '#252525',
+                        gold: '#E8BC6A',
+                        goldLight: '#f5d898',
+                        goldDark: '#c49a3c',
+                        zellige: '#0B3B2D',
+                        terracotta: '#C0392B',
+                        surface: '#F8F7F4',
+                        muted: '#6B6B6B'
+                    },
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --gold: #E8BC6A;
+            --carbone: #0f0f0f;
+            --surface: #F8F7F4;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        /* ── Scrollbar ── */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+
+        /* ── Background texture ── */
+        body { background-color: var(--surface); }
+        .dot-bg {
+            background-color: #F8F7F4;
+            background-image: radial-gradient(#ddd 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* ── Glass effects ── */
+        .glass { background: rgba(255,255,255,0.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+        .glass-dark { background: rgba(15,15,15,0.88); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+
+        /* ── Animations ── */
+        .fade-in { animation: fadeInUp 0.5s ease both; }
+        @keyframes fadeInUp { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+        .stagger-1 { animation-delay:.08s; }
+        .stagger-2 { animation-delay:.18s; }
+        .stagger-3 { animation-delay:.28s; }
+        .stagger-4 { animation-delay:.38s; }
+
+        /* ── Hero gradient overlay ── */
+        .hero-overlay {
+            background: linear-gradient(
+                to top,
+                rgba(15,15,15,1) 0%,
+                rgba(15,15,15,.7) 35%,
+                rgba(15,15,15,.2) 70%,
+                rgba(15,15,15,.05) 100%
+            );
+        }
+
+        /* ── Search bar inputs ── */
+        .search-input { transition: border-color .2s, box-shadow .2s; }
+        .search-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(232,188,106,.18); }
+
+        /* ── Car card ── */
+        .car-card { transition: transform .25s ease, box-shadow .25s ease; }
+        .car-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,.10); }
+        .car-card:hover .card-img { transform: scale(1.07); }
+        .card-img { transition: transform .35s ease; }
+
+        /* ── Star rating ── */
+        .stars { color: #E8BC6A; letter-spacing: 1px; }
+
+        /* ── Badge pill ── */
+        .badge { display: inline-flex; align-items: center; gap: 4px; }
+
+        /* ── Stat counter ── */
+        .stat-num { font-family: 'Montserrat', sans-serif; font-weight: 900; }
+
+        /* ── Sticky header scroll effect ── */
+        #main-header { transition: background .3s, box-shadow .3s; }
+        #main-header.scrolled { background: rgba(15,15,15,.97) !important; box-shadow: 0 4px 24px rgba(0,0,0,.3); }
+
+        /* ── Range slider ── */
+        input[type=range] { -webkit-appearance: none; width: 100%; height: 4px; background: #e0e0e0; border-radius: 4px; outline: none; }
+        input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--gold); cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.2); }
+
+        /* ── Booking step progress ── */
+        .step-dot { width:10px; height:10px; border-radius:50%; background:#e0e0e0; transition: background .3s; }
+        .step-dot.active { background: var(--gold); }
+
+        /* ── Trust badge bar ── */
+        .trust-bar { background: linear-gradient(90deg, #0f0f0f 0%, #1a1a1a 100%); }
+
+        /* ── Testimonial card ── */
+        .testi-card { background: white; border-radius: 20px; padding: 24px; box-shadow: 0 4px 20px rgba(0,0,0,.06); }
+
+        /* ── Footer ── */
+        footer a:hover { color: var(--gold); }
+
+        /* ── Mobile menu ── */
+        #mobile-menu { transition: transform .3s ease, opacity .3s ease; }
+        #mobile-menu.hidden { transform: translateY(-10px); opacity:0; pointer-events:none; }
+
+        /* ── Datalist cities ── */
+        datalist { display: none; }
+
+        /* ── Number pill for "per day" ── */
+        .per-day { font-size: .65rem; font-weight:700; color: #888; }
+
+        /* ── Smooth page transitions ── */
+        .page-view { animation: fadeInUp .4s ease both; }
+
+        /* ── Admin sidebar ── */
+        .sidebar-link { display:flex; align-items:center; gap:10px; padding:12px 14px; border-radius:12px; font-weight:700; font-size:.875rem; color:#aaa; transition: background .2s, color .2s; cursor:pointer; }
+        .sidebar-link:hover, .sidebar-link.active { background: rgba(232,188,106,.12); color: var(--gold); }
+        .sidebar-link svg { width:18px; height:18px; }
+
+        /* ── Responsive table ── */
+        @media(max-width:640px){ .resp-table { display:block; overflow-x:auto; } }
+
+        /* ── City datalist ── */
+        input[list]::-webkit-calendar-picker-indicator { display:none; }
+    </style>
+</head>
+<body class="dot-bg text-gray-800 font-sans m-0 p-0 overflow-x-hidden">
+
+<!-- ══════════════════════════════════════════
+     HEADER
+══════════════════════════════════════════ -->
+<header id="main-header" class="bg-carbone text-white py-3 px-4 md:px-10 flex justify-between items-center border-b border-gold/30 sticky top-0 z-50">
+    <!-- Logo -->
+    <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('home')">
+        <div class="bg-gold text-carbone w-10 h-10 rounded-xl flex items-center justify-center text-xl font-black shadow-lg font-display">L</div>
+        <div dir="ltr" class="flex flex-col leading-none">
+            <span class="text-xl font-black tracking-widest text-white font-display">LOCCOR<span class="text-gold">.</span><span class="text-xs font-bold text-gray-400">COM</span></span>
+            <span class="text-[9px] text-gray-500 font-bold tracking-widest uppercase">Location de Voitures · Maroc</span>
+        </div>
+    </div>
+
+    <!-- Desktop nav -->
+    <nav class="hidden md:flex items-center gap-1 font-bold text-sm">
+        <button onclick="navigateTo('home')" class="px-4 py-2 rounded-lg hover:bg-white/8 hover:text-gold transition" data-i18n="nav_home">الرئيسية</button>
+        <button onclick="navigateTo('fleet')" class="px-4 py-2 rounded-lg hover:bg-white/8 hover:text-gold transition" data-i18n="nav_fleet">أسطول السيارات</button>
+        <button onclick="navigateTo('about')" class="px-4 py-2 rounded-lg hover:bg-white/8 hover:text-gold transition" data-i18n="nav_about">من نحن</button>
+        <button onclick="navigateTo('contact')" class="px-4 py-2 rounded-lg hover:bg-white/8 hover:text-gold transition" data-i18n="nav_contact">اتصل بنا</button>
+        <button onclick="navigateTo('login')" class="px-4 py-2 rounded-lg text-gold hover:text-white border border-gold/40 hover:border-gold transition ml-2" data-i18n="nav_admin">الفضاء المهني</button>
+    </nav>
+
+    <!-- Right actions -->
+    <div class="flex items-center gap-2 md:gap-3">
+        <select id="lang-select" onchange="changeLanguage(this.value)" class="bg-carboneLight text-white border border-gray-700 rounded-lg px-2 py-1.5 text-xs outline-none cursor-pointer font-bold">
+            <option value="ar">🇲🇦 الدارجة</option>
+            <option value="fr">🇫🇷 Français</option>
+            <option value="en">🇬🇧 English</option>
+        </select>
+        <button onclick="navigateTo('fleet')" class="hidden md:flex items-center gap-2 bg-gold text-carbone px-5 py-2.5 rounded-xl font-black shadow hover:bg-goldLight transition text-sm" data-i18n="btn_book_now">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            احجز الآن
+        </button>
+        <!-- Mobile hamburger -->
+        <button id="burger-btn" onclick="toggleMobileMenu()" class="md:hidden text-white p-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+    </div>
+</header>
+
+<!-- Mobile menu -->
+<div id="mobile-menu" class="hidden fixed top-[60px] inset-x-0 z-40 glass-dark text-white p-4 border-b border-gold/20 shadow-2xl">
+    <nav class="flex flex-col gap-1">
+        <button onclick="navigateTo('home');toggleMobileMenu()" class="text-right py-3 px-4 rounded-xl hover:bg-white/8 font-bold" data-i18n="nav_home">الرئيسية</button>
+        <button onclick="navigateTo('fleet');toggleMobileMenu()" class="text-right py-3 px-4 rounded-xl hover:bg-white/8 font-bold" data-i18n="nav_fleet">أسطول السيارات</button>
+        <button onclick="navigateTo('about');toggleMobileMenu()" class="text-right py-3 px-4 rounded-xl hover:bg-white/8 font-bold" data-i18n="nav_about">من نحن</button>
+        <button onclick="navigateTo('contact');toggleMobileMenu()" class="text-right py-3 px-4 rounded-xl hover:bg-white/8 font-bold" data-i18n="nav_contact">اتصل بنا</button>
+        <div class="border-t border-white/10 mt-2 pt-2">
+            <button onclick="navigateTo('fleet');toggleMobileMenu()" class="w-full bg-gold text-carbone py-3 rounded-xl font-black" data-i18n="btn_book_now">احجز الآن</button>
+        </div>
+    </nav>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TRUST TICKER BAR
+══════════════════════════════════════════ -->
+<div class="trust-bar text-white text-xs font-bold py-2 px-4 flex items-center justify-center gap-6 overflow-hidden">
+    <span class="whitespace-nowrap">✅ إلغاء مجاني قبل 48 ساعة</span>
+    <span class="text-gold hidden sm:inline">|</span>
+    <span class="whitespace-nowrap hidden sm:inline">🔒 دفع آمن 100%</span>
+    <span class="text-gold hidden md:inline">|</span>
+    <span class="whitespace-nowrap hidden md:inline">📞 دعم 7/7 من 8h إلى 22h</span>
+    <span class="text-gold hidden lg:inline">|</span>
+    <span class="whitespace-nowrap hidden lg:inline">🏆 +15,000 حجز ناجح في 2024</span>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MAIN CONTENT
+══════════════════════════════════════════ -->
+<main id="app-container">
+
+<!-- ────────────────────── HOME PAGE ────────────────────── -->
+<div id="page-home" class="page-view block fade-in">
+
+    <!-- HERO -->
+    <section class="relative h-[640px] md:h-[720px] flex flex-col items-center justify-center bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1502877338535-766e1452684a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')">
+        <div class="absolute inset-0 hero-overlay"></div>
+        <div class="relative z-10 w-full max-w-5xl px-4 text-center">
+            <span class="badge bg-gold/20 border border-gold/50 text-gold px-4 py-1.5 rounded-full text-xs font-black mb-5 inline-block tracking-wider fade-in stagger-1" data-i18n="hero_badge">
+                🌟 المنصة رقم 1 فالمغرب
+            </span>
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-black text-white mb-4 leading-[1.1] drop-shadow-2xl fade-in stagger-2" data-i18n="hero_title">
+                سافر بحرية،<br><span class="text-gold">بأحسن الأثمنة.</span>
+            </h1>
+            <p class="text-base md:text-xl text-gray-300 font-semibold mb-10 fade-in stagger-3" data-i18n="hero_subtitle">
+                أكثر من 150 وكالة موثوقة · حجز فالبلاصة · إلغاء مجاني
+            </p>
+
+            <!-- SEARCH BOX -->
+            <div class="glass rounded-2xl md:rounded-3xl p-3 md:p-4 shadow-2xl border border-white/20 w-full max-w-4xl mx-auto fade-in stagger-4">
+                <div class="flex flex-col md:flex-row gap-2 md:gap-3">
+                    <!-- City -->
+                    <div class="flex-1 flex items-center gap-2 bg-white rounded-xl px-4 border border-gray-200 search-input">
+                        <svg class="w-5 h-5 text-gold flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        <input list="villes-maroc" id="search-city" type="text" placeholder="مدينة أو مطار..." class="w-full py-3.5 font-bold text-gray-800 outline-none bg-transparent text-sm">
+                    </div>
+                    <!-- Date from -->
+                    <div class="flex items-center gap-2 bg-white rounded-xl px-4 border border-gray-200 search-input md:w-44">
+                        <svg class="w-4 h-4 text-gold flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                        <input type="date" id="search-from" class="w-full py-3.5 font-bold text-gray-700 outline-none bg-transparent text-sm">
+                    </div>
+                    <!-- Date to -->
+                    <div class="flex items-center gap-2 bg-white rounded-xl px-4 border border-gray-200 search-input md:w-44">
+                        <svg class="w-4 h-4 text-gold flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                        <input type="date" id="search-to" class="w-full py-3.5 font-bold text-gray-700 outline-none bg-transparent text-sm">
+                    </div>
+                    <!-- Search button -->
+                    <button onclick="doSearch()" class="bg-gold text-carbone px-8 py-3.5 rounded-xl font-black hover:bg-goldLight transition text-base shadow-lg flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-4.35-4.35m0 0A7 7 0 104.65 4.65a7 7 0 0011.99 11.99z"/></svg>
+                        <span data-i18n="btn_search">بحث</span>
+                    </button>
+                </div>
+                <datalist id="villes-maroc">
+                    <option value="الدار البيضاء – مطار محمد الخامس"></option>
+                    <option value="مراكش – مطار المنارة"></option>
+                    <option value="أكادير – مطار الأمير الحسن"></option>
+                    <option value="طنجة – مطار ابن بطوطة"></option>
+                    <option value="فاس – مطار سايس"></option>
+                    <option value="الرباط – مركز المدينة"></option>
+                    <option value="مكناس"></option>
+                    <option value="وجدة – مطار العروي"></option>
+                    <option value="العيون"></option>
+                </datalist>
+            </div>
+
+            <!-- Quick tags -->
+            <div class="flex items-center justify-center gap-2 mt-4 flex-wrap fade-in stagger-4">
+                <span class="text-gray-400 text-xs font-bold" data-i18n="popular">الأكثر بحثاً:</span>
+                <button onclick="setCity('مراكش');doSearch()" class="bg-white/10 border border-white/20 text-white px-3 py-1 rounded-full text-xs font-bold hover:bg-gold hover:text-carbone hover:border-gold transition">مراكش</button>
+                <button onclick="setCity('الدار البيضاء');doSearch()" class="bg-white/10 border border-white/20 text-white px-3 py-1 rounded-full text-xs font-bold hover:bg-gold hover:text-carbone hover:border-gold transition">الدار البيضاء</button>
+                <button onclick="setCity('أكادير');doSearch()" class="bg-white/10 border border-white/20 text-white px-3 py-1 rounded-full text-xs font-bold hover:bg-gold hover:text-carbone hover:border-gold transition">أكادير</button>
+                <button onclick="setCity('طنجة');doSearch()" class="bg-white/10 border border-white/20 text-white px-3 py-1 rounded-full text-xs font-bold hover:bg-gold hover:text-carbone hover:border-gold transition">طنجة</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS BAR -->
+    <section class="bg-carbone text-white py-6 px-4">
+        <div class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            <div>
+                <p class="stat-num text-3xl text-gold">+150</p>
+                <p class="text-xs text-gray-400 font-bold mt-1" data-i18n="stat1">وكالة شريكة</p>
+            </div>
+            <div>
+                <p class="stat-num text-3xl text-gold">+15K</p>
+                <p class="text-xs text-gray-400 font-bold mt-1" data-i18n="stat2">حجز ناجح</p>
+            </div>
+            <div>
+                <p class="stat-num text-3xl text-gold">4.8★</p>
+                <p class="text-xs text-gray-400 font-bold mt-1" data-i18n="stat3">معدل التقييم</p>
+            </div>
+            <div>
+                <p class="stat-num text-3xl text-gold">17</p>
+                <p class="text-xs text-gray-400 font-bold mt-1" data-i18n="stat4">مدينة مغطاة</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="max-w-6xl mx-auto px-4 py-20 text-center">
+        <span class="text-gold text-xs font-black uppercase tracking-widest" data-i18n="section_how_badge">الطريقة</span>
+        <h2 class="text-3xl md:text-4xl font-black text-carbone mt-2 mb-14" data-i18n="how_it_works">كيفاش كيخدم الموقع؟</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+            <!-- connector line desktop -->
+            <div class="hidden md:block absolute top-16 left-1/4 right-1/4 h-px bg-gradient-to-r from-gold/30 via-gold to-gold/30"></div>
+            <!-- Step 1 -->
+            <div class="bg-white rounded-3xl p-8 shadow-md border border-gray-100 hover:-translate-y-2 transition-transform fade-in stagger-1">
+                <div class="w-14 h-14 bg-gold/10 text-gold rounded-2xl flex items-center justify-center text-3xl mx-auto mb-5">🔍</div>
+                <p class="text-xs font-black text-gold uppercase tracking-widest mb-2" data-i18n="step_num1">الخطوة 1</p>
+                <h3 class="font-black text-lg text-carbone mb-3" data-i18n="step1_title">اختار الطوموبيل</h3>
+                <p class="text-gray-500 font-semibold text-sm leading-relaxed" data-i18n="step1_desc">قارن بين مئات السيارات من وكالات مغربية موثوقة ومختارة بعناية.</p>
+            </div>
+            <!-- Step 2 -->
+            <div class="bg-white rounded-3xl p-8 shadow-md border border-gray-100 hover:-translate-y-2 transition-transform fade-in stagger-2">
+                <div class="w-14 h-14 bg-gold/10 text-gold rounded-2xl flex items-center justify-center text-3xl mx-auto mb-5">💳</div>
+                <p class="text-xs font-black text-gold uppercase tracking-widest mb-2" data-i18n="step_num2">الخطوة 2</p>
+                <h3 class="font-black text-lg text-carbone mb-3" data-i18n="step2_title">خلص التسبيق</h3>
+                <p class="text-gray-500 font-semibold text-sm leading-relaxed" data-i18n="step2_desc">خلص غير 15% باش تأكد الحجز ديالك. الدفع آمن 100%.</p>
+            </div>
+            <!-- Step 3 -->
+            <div class="bg-white rounded-3xl p-8 shadow-md border border-gray-100 hover:-translate-y-2 transition-transform fade-in stagger-3">
+                <div class="w-14 h-14 bg-gold/10 text-gold rounded-2xl flex items-center justify-center text-3xl mx-auto mb-5">🔑</div>
+                <p class="text-xs font-black text-gold uppercase tracking-widest mb-2" data-i18n="step_num3">الخطوة 3</p>
+                <h3 class="font-black text-lg text-carbone mb-3" data-i18n="step3_title">استلم الساروت</h3>
+                <p class="text-gray-500 font-semibold text-sm leading-relaxed" data-i18n="step3_desc">تواصل مباشرة مع الوكالة وخلص الباقي ملي تاخد الطوموبيل.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED CARS -->
+    <section class="bg-white py-20 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex justify-between items-end mb-10">
+                <div>
+                    <span class="text-gold text-xs font-black uppercase tracking-widest" data-i18n="section_featured_badge">السيارات المميزة</span>
+                    <h2 class="text-3xl font-black text-carbone mt-1" data-i18n="section_featured">الأكثر حجزاً هذا الأسبوع</h2>
+                </div>
+                <button onclick="navigateTo('fleet')" class="text-sm font-black text-gold hover:underline" data-i18n="see_all">شوف الكل ←</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-surface rounded-2xl overflow-hidden car-card border border-gray-100">
+                    <div class="relative bg-gray-100 h-36 overflow-hidden">
+                        <span class="absolute top-2 right-2 z-10 bg-terracotta text-white text-[10px] font-black px-2 py-0.5 rounded-full">🔥 Top</span>
+                        <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="card-img w-full h-full object-contain mix-blend-multiply p-2">
+                    </div>
+                    <div class="p-4">
+                        <p class="text-[10px] font-bold text-gray-400 mb-1">📍 مطار محمد الخامس</p>
+                        <h3 class="font-black text-base text-carbone" dir="ltr">Dacia Logan</h3>
+                        <div class="flex items-center gap-1 my-1"><span class="stars text-xs">★★★★★</span><span class="text-[10px] text-gray-400">(128)</span></div>
+                        <div class="grid grid-cols-2 gap-1 text-[11px] font-bold text-gray-500 my-2"><span>💺 5 places</span><span>🕹️ Manuelle</span><span>⛽ Diesel</span><span>❄️ Clim</span></div>
+                        <div class="border-t pt-3 flex items-end justify-between">
+                            <div><p class="per-day">à partir de</p><p class="font-black text-carbone" dir="ltr">250 MAD/j</p></div>
+                            <button onclick="openBooking('Dacia Logan','250 MAD/j','1 250 MAD')" class="bg-carbone text-white text-xs font-black px-3 py-2 rounded-xl hover:bg-gold hover:text-carbone transition" data-i18n="btn_book_now">احجز</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-surface rounded-2xl overflow-hidden car-card border border-gray-100">
+                    <div class="relative bg-gray-100 h-36 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1621007947382-bb3c3994e3fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="card-img w-full h-full object-contain mix-blend-multiply p-2">
+                    </div>
+                    <div class="p-4">
+                        <p class="text-[10px] font-bold text-gray-400 mb-1">📍 مراكش جليز</p>
+                        <h3 class="font-black text-base text-carbone" dir="ltr">Renault Clio 5</h3>
+                        <div class="flex items-center gap-1 my-1"><span class="stars text-xs">★★★★★</span><span class="text-[10px] text-gray-400">(94)</span></div>
+                        <div class="grid grid-cols-2 gap-1 text-[11px] font-bold text-gray-500 my-2"><span>💺 5 places</span><span>🕹️ Auto</span><span>⛽ Essence</span><span>❄️ Clim</span></div>
+                        <div class="border-t pt-3 flex items-end justify-between">
+                            <div><p class="per-day">à partir de</p><p class="font-black text-carbone" dir="ltr">350 MAD/j</p></div>
+                            <button onclick="openBooking('Renault Clio 5','350 MAD/j','1 750 MAD')" class="bg-carbone text-white text-xs font-black px-3 py-2 rounded-xl hover:bg-gold hover:text-carbone transition" data-i18n="btn_book_now">احجز</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-surface rounded-2xl overflow-hidden car-card border border-gray-100">
+                    <div class="relative bg-gray-100 h-36 overflow-hidden">
+                        <span class="absolute top-2 right-2 z-10 bg-carbone text-gold border border-gold text-[10px] font-black px-2 py-0.5 rounded-full">VIP 👑</span>
+                        <img src="https://images.unsplash.com/photo-1606152421802-db97b9c7a11b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="card-img w-full h-full object-contain mix-blend-multiply p-2">
+                    </div>
+                    <div class="p-4">
+                        <p class="text-[10px] font-bold text-gray-400 mb-1">📍 طنجة المطار</p>
+                        <h3 class="font-black text-base text-carbone" dir="ltr">Range Rover Evoque</h3>
+                        <div class="flex items-center gap-1 my-1"><span class="stars text-xs">★★★★★</span><span class="text-[10px] text-gray-400">(47)</span></div>
+                        <div class="grid grid-cols-2 gap-1 text-[11px] font-bold text-gray-500 my-2"><span>💺 5 (Cuir)</span><span>🕹️ Auto</span><span>⛽ Diesel</span><span>❄️ Clim+</span></div>
+                        <div class="border-t pt-3 flex items-end justify-between">
+                            <div><p class="per-day">à partir de</p><p class="font-black text-carbone" dir="ltr">1 300 MAD/j</p></div>
+                            <button onclick="openBooking('Range Rover Evoque','1 300 MAD/j','6 500 MAD')" class="bg-carbone text-white text-xs font-black px-3 py-2 rounded-xl hover:bg-gold hover:text-carbone transition" data-i18n="btn_book_now">احجز</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="bg-surface rounded-2xl overflow-hidden car-card border border-gray-100">
+                    <div class="relative bg-gray-100 h-36 overflow-hidden">
+                        <span class="absolute top-2 right-2 z-10 bg-blue-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full">Familiale</span>
+                        <img src="https://images.unsplash.com/photo-1541443131876-44b03de101c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="card-img w-full h-full object-contain mix-blend-multiply p-2">
+                    </div>
+                    <div class="p-4">
+                        <p class="text-[10px] font-bold text-gray-400 mb-1">📍 أكادير المطار</p>
+                        <h3 class="font-black text-base text-carbone" dir="ltr">Hyundai Tucson</h3>
+                        <div class="flex items-center gap-1 my-1"><span class="stars text-xs">★★★★☆</span><span class="text-[10px] text-gray-400">(73)</span></div>
+                        <div class="grid grid-cols-2 gap-1 text-[11px] font-bold text-gray-500 my-2"><span>💺 5 places</span><span>🕹️ Auto</span><span>⛽ Diesel</span><span>🧳 4 bagages</span></div>
+                        <div class="border-t pt-3 flex items-end justify-between">
+                            <div><p class="per-day">à partir de</p><p class="font-black text-carbone" dir="ltr">640 MAD/j</p></div>
+                            <button onclick="openBooking('Hyundai Tucson','640 MAD/j','3 200 MAD')" class="bg-carbone text-white text-xs font-black px-3 py-2 rounded-xl hover:bg-gold hover:text-carbone transition" data-i18n="btn_book_now">احجز</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-10">
+                <button onclick="navigateTo('fleet')" class="bg-carbone text-gold px-10 py-4 rounded-2xl font-black hover:bg-gold hover:text-carbone transition shadow-lg" data-i18n="view_all_cars">شوف جميع السيارات</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY LOCCOR -->
+    <section class="max-w-6xl mx-auto px-4 py-20">
+        <div class="text-center mb-12">
+            <span class="text-gold text-xs font-black uppercase tracking-widest" data-i18n="why_badge">لماذا لوكور؟</span>
+            <h2 class="text-3xl font-black text-carbone mt-2" data-i18n="why_title">الضمانات ديالنا</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="text-center p-6">
+                <div class="text-4xl mb-3">🛡️</div>
+                <h4 class="font-black text-carbone mb-2" data-i18n="why1_title">وكالات موثقة</h4>
+                <p class="text-sm text-gray-500 font-semibold" data-i18n="why1_desc">كل الشركاء خضعوا لتحقق صارم قبل الظهور فالمنصة.</p>
+            </div>
+            <div class="text-center p-6">
+                <div class="text-4xl mb-3">💸</div>
+                <h4 class="font-black text-carbone mb-2" data-i18n="why2_title">أفضل الأسعار</h4>
+                <p class="text-sm text-gray-500 font-semibold" data-i18n="why2_desc">قارن الأسعار ولقا أحسن صفقة بضغطة واحدة.</p>
+            </div>
+            <div class="text-center p-6">
+                <div class="text-4xl mb-3">📱</div>
+                <h4 class="font-black text-carbone mb-2" data-i18n="why3_title">حجز فوري</h4>
+                <p class="text-sm text-gray-500 font-semibold" data-i18n="why3_desc">تأكيد الحجز فلحظة عبر WhatsApp أو Email.</p>
+            </div>
+            <div class="text-center p-6">
+                <div class="text-4xl mb-3">🔄</div>
+                <h4 class="font-black text-carbone mb-2" data-i18n="why4_title">إلغاء مجاني</h4>
+                <p class="text-sm text-gray-500 font-semibold" data-i18n="why4_desc">إلغاء مجاني قبل 48 ساعة من موعد الاستلام.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="bg-carbone py-20 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-gold text-xs font-black uppercase tracking-widest" data-i18n="testi_badge">آراء العملاء</span>
+                <h2 class="text-3xl font-black text-white mt-2" data-i18n="testi_title">ماذا قالو عنا</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="testi-card">
+                    <div class="stars mb-2">★★★★★</div>
+                    <p class="text-sm text-gray-600 font-semibold leading-relaxed mb-4">"الموقع سهل بزاف، حجزت سيارة ف5 دقايق وكلشي مشى مزيان. غير بركة للفريق."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 bg-gold rounded-full flex items-center justify-center text-carbone font-black text-sm">ي</div>
+                        <div><p class="font-black text-sm text-carbone">يوسف المنصوري</p><p class="text-[11px] text-gray-400">مراكش · ماي 2025</p></div>
+                    </div>
+                </div>
+                <div class="testi-card border-2 border-gold">
+                    <div class="stars mb-2">★★★★★</div>
+                    <p class="text-sm text-gray-600 font-semibold leading-relaxed mb-4">"Excellent service, voiture propre et à l'heure. Je recommande LOCCOR à tous mes amis pour leurs voyages au Maroc !"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 bg-zellige rounded-full flex items-center justify-center text-white font-black text-sm">S</div>
+                        <div><p class="font-black text-sm text-carbone">Sophie Bertrand</p><p class="text-[11px] text-gray-400">Paris · Août 2025</p></div>
+                    </div>
+                </div>
+                <div class="testi-card">
+                    <div class="stars mb-2">★★★★☆</div>
+                    <p class="text-sm text-gray-600 font-semibold leading-relaxed mb-4">"Good experience overall. The car was clean and the agency was professional. Will use again next trip to Agadir."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 bg-blue-600 rounded-full flex items-center justify-center text-white font-black text-sm">R</div>
+                        <div><p class="font-black text-sm text-carbone">Ryan Mitchell</p><p class="text-[11px] text-gray-400">London · Oct 2025</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARTNER LOGOS -->
+    <section class="py-12 px-4 border-b border-gray-100">
+        <div class="max-w-4xl mx-auto">
+            <p class="text-center text-xs font-black text-gray-400 uppercase tracking-widest mb-8" data-i18n="partners_label">شركاؤنا الموثوقون</p>
+            <div class="flex flex-wrap justify-center items-center gap-8 opacity-50 grayscale">
+                <div class="font-black text-xl text-gray-700 font-display">HERTZ</div>
+                <div class="font-black text-xl text-gray-700 font-display">EUROPCAR</div>
+                <div class="font-black text-xl text-gray-700 font-display">SIXT</div>
+                <div class="font-black text-xl text-gray-700 font-display">BUDGET</div>
+                <div class="font-black text-xl text-gray-700 font-display">AVIS</div>
+            </div>
+        </div>
+    </section>
+
+</div><!-- /page-home -->
+
+<!-- ────────────────────── FLEET PAGE ────────────────────── -->
+<div id="page-fleet" class="page-view hidden fade-in">
+    <!-- Page hero -->
+    <div class="bg-carbone text-white py-10 px-4">
+        <div class="max-w-6xl mx-auto">
+            <h1 class="text-2xl md:text-4xl font-black mb-1" data-i18n="fleet_title">أسطول السيارات</h1>
+            <p class="text-gray-400 font-semibold text-sm" data-i18n="fleet_sub">اختر من بين 142 سيارة متاحة في 17 مدينة مغربية</p>
+        </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 py-8">
+        <div class="flex flex-col lg:flex-row gap-6">
+
+            <!-- SIDEBAR FILTERS -->
+            <aside class="w-full lg:w-64 flex-shrink-0">
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 sticky top-24">
+                    <h3 class="font-black text-base text-carbone mb-5 flex items-center gap-2">
+                        <svg class="w-4 h-4 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2a1 1 0 01-.293.707L13 13.414V19a1 1 0 01-.553.894l-4 2A1 1 0 017 21v-7.586L3.293 6.707A1 1 0 013 6V4z"/></svg>
+                        <span data-i18n="filters">التصفية</span>
+                    </h3>
+
+                    <!-- Category -->
+                    <div class="mb-5">
+                        <h4 class="font-black text-xs uppercase tracking-widest text-gray-400 mb-3" data-i18n="cat_title">النوع</h4>
+                        <label class="flex items-center gap-3 mb-2 cursor-pointer"><input type="checkbox" checked class="w-4 h-4 accent-gold rounded"><span class="font-semibold text-sm" data-i18n="cat_eco">اقتصادية</span></label>
+                        <label class="flex items-center gap-3 mb-2 cursor-pointer"><input type="checkbox" checked class="w-4 h-4 accent-gold rounded"><span class="font-semibold text-sm" data-i18n="cat_suv">عائلية (SUV)</span></label>
+                        <label class="flex items-center gap-3 mb-2 cursor-pointer"><input type="checkbox" checked class="w-4 h-4 accent-gold rounded"><span class="font-semibold text-sm" data-i18n="cat_lux">فخمة (Luxury)</span></label>
+                        <label class="flex items-center gap-3 mb-2 cursor-pointer"><input type="checkbox" class="w-4 h-4 accent-gold rounded"><span class="font-semibold text-sm" data-i18n="cat_van">ميني فان</span></label>
+                    </div>
+
+                    <!-- Transmission -->
+                    <div class="mb-5">
+                        <h4 class="font-black text-xs uppercase tracking-widest text-gray-400 mb-3" data-i18n="trans_title">علبة السرعة</h4>
+                        <label class="flex items-center gap-3 mb-2 cursor-pointer"><input type="checkbox" checked class="w-4 h-4 accent-gold"><span class="font-semibold text-sm" data-i18n="trans_auto">أوتوماتيك</span></label>
+                        <label class="flex items-center gap-3 mb-2 cursor-pointer"><input type="checkbox" checked class="w-4 h-4 accent-gold"><span class="font-semibold text-sm" data-i18n="trans_man">مانييل</span></label>
+                    </div>
+
+                    <!-- Price range -->
+                    <div class="mb-5">
+                        <h4 class="font-black text-xs uppercase tracking-widest text-gray-400 mb-3" data-i18n="price_range">نطاق السعر / يوم</h4>
+                        <input type="range" min="100" max="2000" value="2000" id="price-slider" oninput="document.getElementById('price-val').textContent=this.value" class="w-full mb-2">
+                        <div class="flex justify-between text-xs font-bold text-gray-500">
+                            <span>100 MAD</span>
+                            <span id="price-val" class="text-gold">2 000 MAD</span>
+                        </div>
+                    </div>
+
+                    <!-- City filter -->
+                    <div class="mb-5">
+                        <h4 class="font-black text-xs uppercase tracking-widest text-gray-400 mb-3" data-i18n="city_filter">المدينة</h4>
+                        <select class="w-full p-2 border border-gray-200 rounded-lg font-bold text-sm text-gray-600 outline-none focus:border-gold">
+                            <option data-i18n="city_all">كل المدن</option>
+                            <option>الدار البيضاء</option>
+                            <option>مراكش</option>
+                            <option>أكادير</option>
+                            <option>طنجة</option>
+                            <option>فاس</option>
+                        </select>
+                    </div>
+
+                    <button class="w-full bg-gold text-carbone py-2.5 rounded-xl font-black text-sm hover:bg-goldLight transition" data-i18n="apply_filters">تطبيق الفلاتر</button>
+                </div>
+            </aside>
+
+            <!-- CAR GRID -->
+            <div class="flex-1">
+                <!-- Sort bar -->
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-5 gap-3 bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
+                    <div>
+                        <h2 class="font-black text-carbone" data-i18n="cars_found">142 سيارة متاحة</h2>
+                        <p class="text-xs text-gray-400 font-bold" id="search-summary"></p>
+                    </div>
+                    <select class="p-2 border border-gray-200 rounded-xl font-bold text-gray-600 outline-none text-sm focus:border-gold">
+                        <option data-i18n="sort_price">الأرخص أولاً</option>
+                        <option data-i18n="sort_rating">الأعلى تقييماً</option>
+                        <option data-i18n="sort_new">الأحدث</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <!-- Car 1 -->
+                    <div class="bg-white rounded-2xl shadow-sm car-card border border-gray-100 overflow-hidden flex flex-col">
+                        <div class="bg-gray-50 p-4 relative h-40 overflow-hidden">
+                            <span class="absolute top-2 right-2 bg-terracotta text-white text-[10px] font-black px-2 py-0.5 rounded-full z-10">🔥 Top</span>
+                            <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="card-img w-full h-full object-contain mix-blend-multiply">
+                        </div>
+                        <div class="p-5 flex flex-col flex-1">
+                            <div class="flex justify-between items-start mb-1">
+                                <div>
+                                    <p class="text-[10px] bg-gray-100 w-fit px-2 py-0.5 rounded font-bold text-gray-500 mb-1">📍 مطار محمد الخامس</p>
+                                    <h3 class="font-black text-lg text-carbone" dir="ltr">Dacia Logan</h3>
+                                </div>
+                                <span class="text-[10px] font-bold text-gray-400 bg-gray-100 px-2 py-1 rounded-lg">Économique</span>
+                            </div>
+                            <div class="flex items-center gap-1 mb-3"><span class="stars text-xs">★★★★★</span><span class="text-[11px] text-gray-400 font-bold">(128 avis)</span></div>
+                            <div class="grid grid-cols-2 gap-1.5 text-xs font-bold text-gray-500 mb-4 bg-gray-50 p-3 rounded-xl">
+                                <span>💺 5 places</span><span>🕹️ Manuelle</span><span>⛽ Diesel</span><span>❄️ Climatisation</span><span>📅 ≥ 21 ans</span><span>🔓 Sans kilométrage</span>
+                            </div>
+                            <div class="mt-auto flex items-end justify-between border-t pt-3">
+                                <div>
+                                    <p class="per-day text-gray-400">à partir de</p>
+                                    <p class="text-xl font-black text-carbone" dir="ltr">250 <span class="text-sm font-bold text-gray-500">MAD/j</span></p>
+                                    <p class="text-[10px] text-gray-400 font-bold">Total 5j : 1 250 MAD</p>
+                                </div>
+                                <button onclick="openBooking('Dacia Logan','250 MAD/j','1 250 MAD')" class="bg-carbone text-white px-5 py-2.5 rounded-xl font-black hover:bg-gold hover:text-carbone transition text-sm" data-i18n="btn_book_now">احجز الآن</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Car 2 -->
+                    <div class="bg-white rounded-2xl shadow-sm car-card border border-gray-100 overflow-hidden flex flex-col">
+                        <div class="bg-gray-50 p-4 relative h-40 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1621007947382-bb3c3994e3fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="card-img w-full h-full object-contain mix-blend-multiply">
+                        </div>
+                        <div class="p-5 flex flex-col flex-1">
+                            <div class="flex justify-between items-start mb-1">
+                                <div>
+                                    <p class="text-[10px] bg-gray-100 w-fit px-2 py-0.5 rounded font-bold text-gray-500 mb-1">📍 مراكش جليز</p>
+                                    <h3 class="font-black text-lg text-carbone" dir="ltr">Renault Clio 5</h3>
+                                </div>
+                                <span class="text-[10px] font-bold text-gray-400 bg-gray-100 px-2 py-1 rounded-lg">Compacte</span>
+                            </div>
+                            <div class="flex items-center gap-1 mb-3"><span class="stars text-xs">★★★★★</span><span class="text-[11px] text-gray-400 font-bold">(94 avis)</span></div>
+                            <div class="grid grid-cols-2 gap-1.5 text-xs font-bold text-gray-500 mb-4 bg-gray-50 p-3 rounded-xl">
+                                <span>💺 5 places</span><span>🕹️ Automatique</span><span>⛽ Essence</span><span>❄️ Climatisation</span><span>📅 ≥ 21 ans</span><span>🔓 Sans kilométrage</span>
+                            </div>
+                            <div class="mt-auto flex items-end justify-between border-t pt-3">
+                                <div>
+                                    <p class="per-day text-gray-400">à partir de</p>
+                                    <p class="text-xl font-black text-carbone" dir="ltr">350 <span class="text-sm font-bold text-gray-500">MAD/j</span></p>
+                                    <p class="text-[10px] text-gray-400 font-bold">Total 5j : 1 750 MAD</p>
+                                </div>
+                                <button onclick="openBooking('Renault Clio 5','350 MAD/j','1 750 MAD')" class="bg-carbone text-white px-5 py-2.5 rounded-xl font-black hover:bg-gold hover:text-carbone transition text-sm" data-i18n="btn_book_now">احجز الآن</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Car 3 -->
+                    <div class="bg-white rounded-2xl shadow-sm car-card border border-gray-100 overflow-hidden flex flex-col">
+                        <div class="bg-gray-50 p-4 relative h-40 overflow-hidden">
+                            <span class="absolute top-2 right-2 bg-carbone text-gold border border-gold text-[10px] font-black px-2 py-0.5 rounded-full z-10">VIP 👑</span>
+                            <img src="https://images.unsplash.com/photo-1606152421802-db97b9c7a11b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="card-img w-full h-full object-contain mix-blend-multiply">
+                        </div>
+                        <div class="p-5 flex flex-col flex-1">
+                            <div class="flex justify-between items-start mb-1">
+                                <div>
+                                    <p class="text-[10px] bg-gray-100 w-fit px-2 py-0.5 rounded font-bold text-gray-500 mb-1">📍 طنجة المطار</p>
+                                    <h3 class="font-black text-lg text-carbone" dir="ltr">Range Rover Evoque</h3>
+                                </div>
+                                <span class="text-[10px] font-bold text-gold bg-gold/10 px-2 py-1 rounded-lg">Luxury</span>
+                            </div>
+                            <div class="flex items-center gap-1 mb-3"><span class="stars text-xs">★★★★★</span><span class="text-[11px] text-gray-400 font-bold">(47 avis)</span></div>
+                            <div class="grid grid-cols-2 gap-1.5 text-xs font-bold text-gray-500 mb-4 bg-gray-50 p-3 rounded-xl">
+                                <span>💺 5 (Cuir)</span><span>🕹️ Automatique</span><span>⛽ Diesel</span><span>❄️ Clim + GPS</span><span>📅 ≥ 25 ans</span><span>🏔️ Tout-terrain</span>
+                            </div>
+                            <div class="mt-auto flex items-end justify-between border-t pt-3">
+                                <div>
+                                    <p class="per-day text-gray-400">à partir de</p>
+                                    <p class="text-xl font-black text-carbone" dir="ltr">1 300 <span class="text-sm font-bold text-gray-500">MAD/j</span></p>
+                                    <p class="text-[10px] text-gray-400 font-bold">Total 5j : 6 500 MAD</p>
+                                </div>
+                                <button onclick="openBooking('Range Rover Evoque','1 300 MAD/j','6 500 MAD')" class="bg-carbone text-white px-5 py-2.5 rounded-xl font-black hover:bg-gold hover:text-carbone transition text-sm" data-i18n="btn_book_now">احجز الآن</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Car 4 -->
+                    <div class="bg-white rounded-2xl shadow-sm car-card border border-gray-100 overflow-hidden flex flex-col">
+                        <div class="bg-gray-50 p-4 relative h-40 overflow-hidden">
+                            <span class="absolute top-2 right-2 bg-blue-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full z-10">Familiale</span>
+                            <img src="https://images.unsplash.com/photo-1541443131876-44b03de101c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="card-img w-full h-full object-contain mix-blend-multiply">
+                        </div>
+                        <div class="p-5 flex flex-col flex-1">
+                            <div class="flex justify-between items-start mb-1">
+                                <div>
+                                    <p class="text-[10px] bg-gray-100 w-fit px-2 py-0.5 rounded font-bold text-gray-500 mb-1">📍 أكادير المطار</p>
+                                    <h3 class="font-black text-lg text-carbone" dir="ltr">Hyundai Tucson</h3>
+                                </div>
+                                <span class="text-[10px] font-bold text-blue-600 bg-blue-50 px-2 py-1 rounded-lg">SUV</span>
+                            </div>
+                            <div class="flex items-center gap-1 mb-3"><span class="stars text-xs">★★★★☆</span><span class="text-[11px] text-gray-400 font-bold">(73 avis)</span></div>
+                            <div class="grid grid-cols-2 gap-1.5 text-xs font-bold text-gray-500 mb-4 bg-gray-50 p-3 rounded-xl">
+                                <span>💺 5 places</span><span>🕹️ Automatique</span><span>⛽ Diesel</span><span>🧳 4 bagages</span><span>📅 ≥ 21 ans</span><span>🔓 Sans kilométrage</span>
+                            </div>
+                            <div class="mt-auto flex items-end justify-between border-t pt-3">
+                                <div>
+                                    <p class="per-day text-gray-400">à partir de</p>
+                                    <p class="text-xl font-black text-carbone" dir="ltr">640 <span class="text-sm font-bold text-gray-500">MAD/j</span></p>
+                                    <p class="text-[10px] text-gray-400 font-bold">Total 5j : 3 200 MAD</p>
+                                </div>
+                                <button onclick="openBooking('Hyundai Tucson','640 MAD/j','3 200 MAD')" class="bg-carbone text-white px-5 py-2.5 rounded-xl font-black hover:bg-gold hover:text-carbone transition text-sm" data-i18n="btn_book_now">احجز الآن</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Load more -->
+                <div class="text-center mt-8">
+                    <button class="border-2 border-gray-200 text-gray-600 px-10 py-3 rounded-2xl font-black hover:border-gold hover:text-gold transition" data-i18n="load_more">تحميل المزيد</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div><!-- /page-fleet -->
+
+<!-- ────────────────────── ABOUT PAGE ────────────────────── -->
+<div id="page-about" class="page-view hidden fade-in">
+    <div class="bg-carbone text-white py-14 px-4 text-center">
+        <h1 class="text-3xl md:text-5xl font-black mb-3" data-i18n="about_title">من نحن</h1>
+        <p class="text-gray-400 max-w-xl mx-auto font-semibold" data-i18n="about_sub">LOCCOR هي منصة مغربية 100% تربط المسافرين بأفضل وكالات تأجير السيارات.</p>
+    </div>
+    <div class="max-w-4xl mx-auto px-4 py-16">
+        <div class="grid md:grid-cols-2 gap-10 mb-16">
+            <div>
+                <h2 class="text-2xl font-black text-carbone mb-4" data-i18n="about_mission_title">مهمتنا</h2>
+                <p class="text-gray-600 font-semibold leading-relaxed" data-i18n="about_mission_text">بدأنا LOCCOR من اقتناع بسيط: تأجير سيارة في المغرب لازم يكون سهل، شفاف، وبأسعار عادلة للجميع. من السياح إلى المغاربة المقيمين في الخارج، من رجال الأعمال إلى الأسر — كل واحد يستحق أحسن سيارة بأحسن ثمن.</p>
+            </div>
+            <div>
+                <h2 class="text-2xl font-black text-carbone mb-4" data-i18n="about_values_title">قيمنا</h2>
+                <ul class="space-y-3">
+                    <li class="flex items-start gap-3"><span class="text-gold mt-1">✓</span><span class="text-gray-600 font-semibold" data-i18n="val1">الشفافية في الأسعار — لا رسوم مخفية</span></li>
+                    <li class="flex items-start gap-3"><span class="text-gold mt-1">✓</span><span class="text-gray-600 font-semibold" data-i18n="val2">الجودة — كل وكالة شريكة تخضع لمعايير صارمة</span></li>
+                    <li class="flex items-start gap-3"><span class="text-gold mt-1">✓</span><span class="text-gray-600 font-semibold" data-i18n="val3">الدعم — فريق متاح 7/7 للإجابة على أسئلتك</span></li>
+                    <li class="flex items-start gap-3"><span class="text-gold mt-1">✓</span><span class="text-gray-600 font-semibold" data-i18n="val4">الابتكار — نطور باستمرار لتقديم أفضل تجربة</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 bg-carbone rounded-3xl p-8 text-white text-center">
+            <div><p class="stat-num text-3xl text-gold">2022</p><p class="text-xs text-gray-400 font-bold mt-1" data-i18n="founded">تأسست</p></div>
+            <div><p class="stat-num text-3xl text-gold">+150</p><p class="text-xs text-gray-400 font-bold mt-1" data-i18n="stat1">وكالة شريكة</p></div>
+            <div><p class="stat-num text-3xl text-gold">17</p><p class="text-xs text-gray-400 font-bold mt-1" data-i18n="stat4">مدينة</p></div>
+            <div><p class="stat-num text-3xl text-gold">+15K</p><p class="text-xs text-gray-400 font-bold mt-1" data-i18n="stat2">عميل سعيد</p></div>
+        </div>
+    </div>
+</div><!-- /page-about -->
+
+<!-- ────────────────────── CONTACT PAGE ────────────────────── -->
+<div id="page-contact" class="page-view hidden fade-in">
+    <div class="bg-carbone text-white py-14 px-4 text-center">
+        <h1 class="text-3xl md:text-5xl font-black mb-3" data-i18n="contact_title">اتصل بنا</h1>
+        <p class="text-gray-400 font-semibold" data-i18n="contact_sub">فريقنا جاهز للإجابة على أسئلتك</p>
+    </div>
+    <div class="max-w-5xl mx-auto px-4 py-16">
+        <div class="grid md:grid-cols-2 gap-10">
+            <!-- Contact info -->
+            <div>
+                <h2 class="text-xl font-black text-carbone mb-6" data-i18n="contact_channels">قنوات التواصل</h2>
+                <div class="space-y-4">
+                    <a href="https://wa.me/212600000000" class="flex items-center gap-4 bg-white p-4 rounded-2xl shadow-sm border border-gray-100 hover:border-gold transition">
+                        <div class="w-10 h-10 bg-green-500 rounded-xl flex items-center justify-center text-white text-xl">💬</div>
+                        <div><p class="font-black text-carbone text-sm">WhatsApp</p><p class="text-xs text-gray-400" dir="ltr">+212 6 00 000 000</p></div>
+                    </a>
+                    <a href="mailto:support@loccor.com" class="flex items-center gap-4 bg-white p-4 rounded-2xl shadow-sm border border-gray-100 hover:border-gold transition">
+                        <div class="w-10 h-10 bg-blue-500 rounded-xl flex items-center justify-center text-white text-xl">📧</div>
+                        <div><p class="font-black text-carbone text-sm">Email</p><p class="text-xs text-gray-400" dir="ltr">support@loccor.com</p></div>
+                    </a>
+                    <div class="flex items-center gap-4 bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
+                        <div class="w-10 h-10 bg-gold rounded-xl flex items-center justify-center text-carbone text-xl">🕐</div>
+                        <div><p class="font-black text-carbone text-sm" data-i18n="hours_label">ساعات العمل</p><p class="text-xs text-gray-400" dir="ltr">Lun–Dim · 8h00 – 22h00</p></div>
+                    </div>
+                </div>
+            </div>
+            <!-- Contact form -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                <h2 class="text-lg font-black text-carbone mb-5" data-i18n="form_title">أرسل رسالة</h2>
+                <div class="space-y-3">
+                    <input type="text" placeholder="الاسم الكامل" class="w-full p-3 border border-gray-200 rounded-xl bg-gray-50 outline-none focus:border-gold text-sm font-semibold" data-i18n-placeholder="form_name">
+                    <input type="email" placeholder="البريد الإلكتروني" class="w-full p-3 border border-gray-200 rounded-xl bg-gray-50 outline-none focus:border-gold text-sm font-semibold" dir="ltr">
+                    <textarea rows="4" placeholder="رسالتك..." class="w-full p-3 border border-gray-200 rounded-xl bg-gray-50 outline-none focus:border-gold text-sm font-semibold resize-none"></textarea>
+                    <button onclick="showContactSuccess()" class="w-full bg-carbone text-gold py-3 rounded-xl font-black hover:bg-gold hover:text-carbone transition" data-i18n="form_send">إرسال الرسالة</button>
+                    <p id="contact-success" class="hidden text-center text-green-600 text-sm font-bold">✅ تم إرسال رسالتك بنجاح!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div><!-- /page-contact -->
+
+<!-- ────────────────────── LOGIN PAGE ────────────────────── -->
+<div id="page-login" class="page-view hidden fade-in min-h-[80vh] flex flex-col items-center justify-center px-4">
+    <div class="bg-white p-8 md:p-10 rounded-3xl shadow-2xl w-full max-w-md border-t-4 border-gold text-center">
+        <div class="w-16 h-16 bg-gold/10 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-4">🔐</div>
+        <h1 class="text-2xl font-black text-carbone mb-1 font-display">LOCCOR ADMIN</h1>
+        <p class="text-xs text-gray-400 mb-6 font-bold" data-i18n="login_sub">Espace réservé aux partenaires et à l'équipe</p>
+        <div class="space-y-3 text-right">
+            <input type="text" placeholder="Identifiant" class="w-full p-4 border-2 border-gray-200 rounded-xl outline-none focus:border-gold font-bold text-sm" dir="ltr" id="admin-user">
+            <input type="password" id="admin-pass" placeholder="Mot de passe" class="w-full p-4 border-2 border-gray-200 rounded-xl outline-none focus:border-gold font-bold tracking-widest text-xl" dir="ltr">
+        </div>
+        <button onclick="checkAdmin()" class="w-full mt-4 bg-carbone text-gold font-black text-base py-4 rounded-xl hover:bg-black transition shadow-lg">Connexion Sécurisée 🔒</button>
+        <p id="login-error" class="hidden text-red-500 text-xs font-bold mt-3">❌ Identifiants incorrects. Réessayez.</p>
+        <p class="text-[10px] text-gray-300 mt-4 font-bold" dir="ltr">Demo: admin / admin2026</p>
+    </div>
+</div><!-- /page-login -->
+
+<!-- ────────────────────── ADMIN DASHBOARD ────────────────────── -->
+<div id="page-admin-dashboard" class="page-view hidden fade-in min-h-screen flex" dir="ltr">
+    <!-- Sidebar -->
+    <div class="w-60 bg-carbone text-white flex-col shadow-2xl z-10 hidden md:flex flex-shrink-0">
+        <div class="p-5 border-b border-gray-800">
+            <div class="font-black text-lg text-gold font-display">🚘 LOCCOR CRM</div>
+            <p class="text-xs text-gray-500 mt-0.5">v2.0 · Dashboard</p>
+        </div>
+        <nav class="flex-1 p-3 space-y-1">
+            <div class="sidebar-link active" onclick="showAdminTab('agencies')">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0H5m14 0h2M5 21H3M9 7h1m-1 4h1m4-4h1m-1 4h1m-4 8v-4a1 1 0 011-1h2a1 1 0 011 1v4m-6 0h6"/></svg>
+                Agences
+            </div>
+            <div class="sidebar-link" onclick="showAdminTab('bookings')">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                Réservations
+            </div>
+            <div class="sidebar-link" onclick="showAdminTab('stats')">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                Statistiques
+            </div>
+        </nav>
+        <div class="p-3 border-t border-gray-800">
+            <div class="sidebar-link text-terracotta hover:text-red-400" onclick="navigateTo('home')">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                Déconnexion
+            </div>
+        </div>
+    </div>
+
+    <!-- Main area -->
+    <div class="flex-1 overflow-y-auto bg-gray-50 p-4 md:p-8">
+        <!-- Top bar -->
+        <div class="flex justify-between items-center mb-8">
+            <div>
+                <h2 class="text-2xl font-black text-carbone">Tableau de bord</h2>
+                <p class="text-sm text-gray-400 font-semibold">Bienvenue, Admin · <span id="admin-date"></span></p>
+            </div>
+            <button onclick="navigateTo('home')" class="md:hidden bg-terracotta text-white px-3 py-2 rounded-xl font-bold text-sm">Quitter</button>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            <div class="bg-white p-5 rounded-2xl shadow-sm border-l-4 border-zellige">
+                <p class="text-xs text-gray-400 font-bold uppercase mb-1">Partenaires actifs</p>
+                <p class="text-3xl font-black text-carbone">18</p>
+                <p class="text-xs text-green-500 font-bold mt-1">↑ +2 ce mois</p>
+            </div>
+            <div class="bg-white p-5 rounded-2xl shadow-sm border-l-4 border-gold">
+                <p class="text-xs text-gray-400 font-bold uppercase mb-1">En négociation</p>
+                <p class="text-3xl font-black text-carbone">12</p>
+                <p class="text-xs text-yellow-500 font-bold mt-1">→ Stable</p>
+            </div>
+            <div class="bg-white p-5 rounded-2xl shadow-sm border-l-4 border-terracotta">
+                <p class="text-xs text-gray-400 font-bold uppercase mb-1">À contacter</p>
+                <p class="text-3xl font-black text-carbone">134</p>
+                <p class="text-xs text-red-400 font-bold mt-1">↑ +14 prospects</p>
+            </div>
+            <div class="bg-white p-5 rounded-2xl shadow-sm border-l-4 border-blue-400">
+                <p class="text-xs text-gray-400 font-bold uppercase mb-1">Réservations / mois</p>
+                <p class="text-3xl font-black text-carbone">427</p>
+                <p class="text-xs text-blue-400 font-bold mt-1">↑ +18%</p>
+            </div>
+        </div>
+
+        <!-- Agencies table -->
+        <div id="admin-tab-agencies" class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden resp-table">
+            <div class="p-5 border-b border-gray-100 flex justify-between items-center">
+                <h3 class="font-black text-carbone">Base de données Agences</h3>
+                <button class="bg-carbone text-gold px-4 py-2 rounded-xl font-black text-sm hover:bg-gold hover:text-carbone transition">+ Ajouter</button>
+            </div>
+            <table class="w-full text-left min-w-[500px]">
+                <thead class="bg-gray-50 text-gray-400 text-xs uppercase">
+                    <tr><th class="p-4">Agence</th><th class="p-4">Ville</th><th class="p-4">Contact</th><th class="p-4">Statut</th><th class="p-4">Actions</th></tr>
+                </thead>
+                <tbody class="text-sm divide-y divide-gray-50">
+                    <tr class="hover:bg-gray-50 transition"><td class="p-4 font-black">Carlaville</td><td class="p-4 text-gray-500">Casablanca</td><td class="p-4 text-gray-400 text-xs">+212 661 000 001</td><td class="p-4"><span class="bg-green-50 text-green-700 px-2 py-1 rounded-lg text-xs font-black">🟢 Actif</span></td><td class="p-4"><button class="text-gold text-xs font-bold hover:underline">Voir →</button></td></tr>
+                    <tr class="hover:bg-gray-50 transition"><td class="p-4 font-black">AirCar</td><td class="p-4 text-gray-500">Marrakech</td><td class="p-4 text-gray-400 text-xs">+212 662 000 002</td><td class="p-4"><span class="bg-green-50 text-green-700 px-2 py-1 rounded-lg text-xs font-black">🟢 Actif</span></td><td class="p-4"><button class="text-gold text-xs font-bold hover:underline">Voir →</button></td></tr>
+                    <tr class="hover:bg-gray-50 transition"><td class="p-4 font-black">Sovoycars</td><td class="p-4 text-gray-500">Tanger</td><td class="p-4 text-gray-400 text-xs">+212 663 000 003</td><td class="p-4"><span class="bg-yellow-50 text-yellow-700 px-2 py-1 rounded-lg text-xs font-black">🟡 Négociation</span></td><td class="p-4"><button class="text-gold text-xs font-bold hover:underline">Voir →</button></td></tr>
+                    <tr class="hover:bg-gray-50 transition"><td class="p-4 font-black">Hertz Maroc</td><td class="p-4 text-gray-500">National</td><td class="p-4 text-gray-400 text-xs">+212 664 000 004</td><td class="p-4"><span class="bg-red-50 text-red-500 px-2 py-1 rounded-lg text-xs font-black">🔴 À contacter</span></td><td class="p-4"><button class="text-gold text-xs font-bold hover:underline">Voir →</button></td></tr>
+                    <tr class="hover:bg-gray-50 transition"><td class="p-4 font-black">DesertDrive</td><td class="p-4 text-gray-500">Agadir</td><td class="p-4 text-gray-400 text-xs">+212 665 000 005</td><td class="p-4"><span class="bg-green-50 text-green-700 px-2 py-1 rounded-lg text-xs font-black">🟢 Actif</span></td><td class="p-4"><button class="text-gold text-xs font-bold hover:underline">Voir →</button></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div><!-- /page-admin-dashboard -->
+
+</main>
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer class="bg-carbone text-white pt-14 pb-6 px-4">
+    <div class="max-w-6xl mx-auto">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-10">
+            <div class="col-span-2 md:col-span-1">
+                <div class="flex items-center gap-2 mb-4 cursor-pointer" onclick="navigateTo('home')">
+                    <div class="bg-gold text-carbone w-8 h-8 rounded-lg flex items-center justify-center font-black font-display">L</div>
+                    <span class="font-black text-lg font-display">LOCCOR<span class="text-gold">.</span></span>
+                </div>
+                <p class="text-gray-400 text-sm font-semibold leading-relaxed" data-i18n="footer_desc">منصة مغربية 100% لتأجير السيارات. موثوقة، بسيطة، وبأحسن الأسعار.</p>
+                <div class="flex gap-3 mt-4">
+                    <a href="#" class="w-9 h-9 bg-white/10 rounded-xl flex items-center justify-center hover:bg-gold hover:text-carbone transition text-sm font-bold">f</a>
+                    <a href="#" class="w-9 h-9 bg-white/10 rounded-xl flex items-center justify-center hover:bg-gold hover:text-carbone transition text-sm font-bold">in</a>
+                    <a href="#" class="w-9 h-9 bg-white/10 rounded-xl flex items-center justify-center hover:bg-gold hover:text-carbone transition text-sm">📸</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-black text-sm uppercase tracking-widest text-gray-400 mb-4" data-i18n="footer_nav">روابط سريعة</h4>
+                <ul class="space-y-2 text-sm font-semibold text-gray-400">
+                    <li><button onclick="navigateTo('home')" class="hover:text-gold transition" data-i18n="nav_home">الرئيسية</button></li>
+                    <li><button onclick="navigateTo('fleet')" class="hover:text-gold transition" data-i18n="nav_fleet">أسطول السيارات</button></li>
+                    <li><button onclick="navigateTo('about')" class="hover:text-gold transition" data-i18n="nav_about">من نحن</button></li>
+                    <li><button onclick="navigateTo('contact')" class="hover:text-gold transition" data-i18n="nav_contact">اتصل بنا</button></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-black text-sm uppercase tracking-widest text-gray-400 mb-4" data-i18n="footer_cities">المدن</h4>
+                <ul class="space-y-2 text-sm font-semibold text-gray-400">
+                    <li><a href="#" class="hover:text-gold transition">الدار البيضاء</a></li>
+                    <li><a href="#" class="hover:text-gold transition">مراكش</a></li>
+                    <li><a href="#" class="hover:text-gold transition">أكادير</a></li>
+                    <li><a href="#" class="hover:text-gold transition">طنجة</a></li>
+                    <li><a href="#" class="hover:text-gold transition">فاس</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-black text-sm uppercase tracking-widest text-gray-400 mb-4" data-i18n="footer_legal">قانوني</h4>
+                <ul class="space-y-2 text-sm font-semibold text-gray-400">
+                    <li><a href="#" class="hover:text-gold transition" data-i18n="cgu">شروط الاستخدام</a></li>
+                    <li><a href="#" class="hover:text-gold transition" data-i18n="privacy">سياسة الخصوصية</a></li>
+                    <li><a href="#" class="hover:text-gold transition" data-i18n="mentions">بيانات قانونية</a></li>
+                    <li><button onclick="navigateTo('login')" class="hover:text-gold transition" data-i18n="nav_admin">الفضاء المهني</button></li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 pt-6 flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-gray-500 font-semibold">
+            <p dir="ltr">© 2025 LOCCOR.COM – Tous droits réservés</p>
+            <div class="flex items-center gap-4" dir="ltr">
+                <span>🔒 SSL Sécurisé</span>
+                <span>🇲🇦 Made in Morocco</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- ══════════════════════════════════════════
+     BOOKING MODAL (MULTI-STEP)
+══════════════════════════════════════════ -->
+<div id="booking-modal" class="fixed inset-0 glass-dark z-[200] hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden relative fade-in">
+        <!-- Header -->
+        <div class="bg-carbone text-white p-5 flex justify-between items-center">
+            <div>
+                <h3 class="font-black text-base" data-i18n="modal_title">تأكيد الحجز</h3>
+                <p class="text-xs text-gray-400 mt-0.5" id="b-car-header">—</p>
+            </div>
+            <button onclick="closeBooking()" class="text-gray-400 hover:text-white w-8 h-8 bg-white/10 rounded-lg flex items-center justify-center transition text-lg">✕</button>
+        </div>
+
+        <!-- Step progress -->
+        <div class="flex items-center justify-center gap-2 px-6 pt-4 pb-0">
+            <div class="step-dot active" id="dot-1"></div>
+            <div class="h-px flex-1 bg-gray-200"></div>
+            <div class="step-dot" id="dot-2"></div>
+            <div class="h-px flex-1 bg-gray-200"></div>
+            <div class="step-dot" id="dot-3"></div>
+        </div>
+
+        <div class="p-6">
+            <!-- Step 1: Client info -->
+            <div id="step-1" class="block">
+                <h4 class="font-black text-carbone mb-4 text-sm" data-i18n="step1_modal_title">معلوماتك الشخصية</h4>
+                <div class="space-y-3">
+                    <input type="text" id="b-name" placeholder="الاسم الكامل *" class="w-full p-3.5 border-2 border-gray-200 rounded-xl bg-gray-50 outline-none focus:border-gold font-semibold text-sm">
+                    <input type="tel" id="b-phone" placeholder="رقم الهاتف (WhatsApp) *" class="w-full p-3.5 border-2 border-gray-200 rounded-xl bg-gray-50 outline-none focus:border-gold font-semibold text-sm" dir="ltr">
+                    <input type="email" id="b-email" placeholder="البريد الإلكتروني" class="w-full p-3.5 border-2 border-gray-200 rounded-xl bg-gray-50 outline-none focus:border-gold font-semibold text-sm" dir="ltr">
+                    <select class="w-full p-3.5 border-2 border-gray-200 rounded-xl bg-gray-50 outline-none focus:border-gold font-semibold text-sm">
+                        <option data-i18n="id_type">نوع الوثيقة</option>
+                        <option>CIN (البطاقة الوطنية)</option>
+                        <option>Passeport</option>
+                        <option>Permis de conduire</option>
+                    </select>
+                </div>
+                <p id="step1-error" class="hidden text-red-500 text-xs font-bold mt-2">⚠️ يرجى ملء جميع الحقول الإلزامية.</p>
+                <button onclick="validateStep1()" class="w-full mt-4 bg-carbone text-white py-3.5 rounded-xl font-black hover:bg-gold hover:text-carbone transition" data-i18n="next_step">التالي →</button>
+            </div>
+
+            <!-- Step 2: Payment -->
+            <div id="step-2" class="hidden">
+                <div class="bg-gray-50 border border-gray-200 rounded-2xl p-4 mb-5 text-center">
+                    <p class="text-xs font-bold text-gray-500 mb-1" data-i18n="total_label">المبلغ الإجمالي للإيجار</p>
+                    <p id="b-price-total" class="text-2xl font-black text-carbone" dir="ltr">—</p>
+                    <div class="border-t border-gray-200 mt-3 pt-3">
+                        <p class="text-xs font-bold text-gray-500 mb-0.5" data-i18n="deposit_label">التسبيق المطلوب الآن (15%)</p>
+                        <p id="b-price" class="text-3xl font-black text-gold" dir="ltr">—</p>
+                    </div>
+                    <p class="text-[10px] text-gray-400 font-bold mt-1" data-i18n="rest_label">* الباقي يُدفع عند استلام السيارة</p>
+                </div>
+                <p class="text-xs font-black text-gray-500 mb-3" data-i18n="payment_method">اختر طريقة الدفع:</p>
+                <div class="grid grid-cols-2 gap-2 mb-5">
+                    <button onclick="selectPayment(this,'CMI')" class="border-2 border-gray-200 p-3 rounded-xl hover:border-blue-500 font-bold text-xs text-gray-700 transition flex flex-col items-center gap-1">💳<span>CMI (Carte)</span></button>
+                    <button onclick="selectPayment(this,'Wafacash')" class="border-2 border-gray-200 p-3 rounded-xl hover:border-yellow-500 font-bold text-xs text-gray-700 transition flex flex-col items-center gap-1">🏪<span>Wafacash</span></button>
+                    <button onclick="selectPayment(this,'Apple Pay')" class="border-2 border-gray-200 p-3 rounded-xl hover:border-gray-800 font-bold text-xs text-gray-700 transition flex flex-col items-center gap-1">🍏<span>Apple Pay</span></button>
+                    <button onclick="selectPayment(this,'Google Pay')" class="border-2 border-gray-200 p-3 rounded-xl hover:border-blue-400 font-bold text-xs text-gray-700 transition flex flex-col items-center gap-1">G<span>Google Pay</span></button>
+                </div>
+                <button onclick="nextStep(3)" id="pay-btn" class="w-full bg-gold text-carbone py-3.5 rounded-xl font-black hover:bg-goldLight transition" data-i18n="confirm_pay">تأكيد الدفع 🔒</button>
+                <button onclick="nextStep(1)" class="w-full text-gray-400 font-bold text-xs mt-3 hover:text-carbone" data-i18n="back">← رجوع</button>
+            </div>
+
+            <!-- Step 3: Confirmation -->
+            <div id="step-3" class="hidden text-center py-4">
+                <div class="w-20 h-20 bg-green-100 text-green-500 rounded-full flex items-center justify-center text-4xl mx-auto mb-4">✓</div>
+                <h3 class="text-xl font-black text-carbone mb-2" data-i18n="confirm_title">تم تأكيد حجزك! 🎉</h3>
+                <p class="text-xs text-gray-500 font-semibold mb-2" data-i18n="confirm_msg1">سيصلك تأكيد عبر WhatsApp وEmail خلال 5 دقائق.</p>
+                <p class="text-xs font-bold text-gray-400 mb-1" id="b-ref" dir="ltr">Réf: LCC-2025-XXXXX</p>
+                <p class="text-[10px] text-gray-400 font-bold mb-6" data-i18n="confirm_msg2">هذا نموذج تجريبي – في الواقع ستُوجَّه لصفحة الدفع.</p>
+                <button onclick="closeBooking()" class="w-full bg-carbone text-white py-3.5 rounded-xl font-black hover:bg-black transition" data-i18n="close_btn">إنهاء</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Back-to-top button -->
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="fixed bottom-6 left-6 w-11 h-11 bg-carbone text-gold rounded-xl shadow-lg z-50 text-xl flex items-center justify-center hover:bg-gold hover:text-carbone transition opacity-0 pointer-events-none" style="transition:opacity .3s">↑</button>
+
+<!-- ══════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════ -->
+<script>
+// ── i18n ──────────────────────────────────
+const i18n = {
+    ar: {
+        nav_home:"الرئيسية", nav_fleet:"أسطول السيارات", nav_admin:"الفضاء المهني", nav_about:"من نحن", nav_contact:"اتصل بنا",
+        btn_book_now:"احجز الآن", hero_badge:"🌟 المنصة رقم 1 فالمغرب",
+        hero_title:"سافر بحرية،<br><span class='text-gold'>بأحسن الأثمنة.</span>",
+        hero_subtitle:"أكثر من 150 وكالة موثوقة · حجز فالبلاصة · إلغاء مجاني",
+        btn_search:"بحث", how_it_works:"كيفاش كيخدم الموقع؟",
+        step1_title:"اختار الطوموبيل", step1_desc:"قارن بين مئات السيارات من وكالات مغربية موثوقة.",
+        step2_title:"خلص التسبيق", step2_desc:"خلص غير 15% باش تأكد الحجز ديالك.",
+        step3_title:"استلم الساروت", step3_desc:"تواصل مباشرة مع الوكالة وخلص الباقي.",
+        filters:"التصفية", cat_title:"النوع", trans_title:"علبة السرعة", cars_found:"142 سيارة متاحة",
+        sort_price:"الأرخص أولاً", sort_rating:"الأعلى تقييماً", modal_title:"تأكيد الحجز",
+        stat1:"وكالة شريكة", stat2:"حجز ناجح", stat3:"معدل التقييم", stat4:"مدينة مغطاة",
+        popular:"الأكثر بحثاً:", section_how_badge:"الطريقة", section_featured:"الأكثر حجزاً هذا الأسبوع",
+        section_featured_badge:"السيارات المميزة", see_all:"شوف الكل ←", view_all_cars:"شوف جميع السيارات",
+        why_badge:"لماذا لوكور؟", why_title:"الضمانات ديالنا",
+        testi_badge:"آراء العملاء", testi_title:"ماذا قالو عنا",
+        fleet_title:"أسطول السيارات", fleet_sub:"اختر من بين 142 سيارة متاحة في 17 مدينة مغربية",
+        apply_filters:"تطبيق الفلاتر", load_more:"تحميل المزيد", price_range:"نطاق السعر / يوم",
+        about_title:"من نحن", contact_title:"اتصل بنا", footer_desc:"منصة مغربية 100% لتأجير السيارات.",
+        partners_label:"شركاؤنا الموثوقون", step1_modal_title:"معلوماتك الشخصية",
+        confirm_title:"تم تأكيد حجزك! 🎉", confirm_msg1:"سيصلك تأكيد عبر WhatsApp وEmail خلال 5 دقائق.",
+        next_step:"التالي →", back:"← رجوع", close_btn:"إنهاء", sort_new:"الأحدث"
+    },
+    fr: {
+        nav_home:"Accueil", nav_fleet:"Notre Flotte", nav_admin:"Espace Pro", nav_about:"À propos", nav_contact:"Contact",
+        btn_book_now:"Réserver", hero_badge:"🌟 Plateforme N°1 au Maroc",
+        hero_title:"Voyagez libre,<br><span class='text-gold'>Au meilleur prix.</span>",
+        hero_subtitle:"Plus de 150 agences vérifiées · Réservation instantanée · Annulation gratuite",
+        btn_search:"Rechercher", how_it_works:"Comment ça marche ?",
+        step1_title:"Choisissez", step1_desc:"Comparez des centaines de véhicules d'agences fiables.",
+        step2_title:"Acompte", step2_desc:"Payez seulement 15% pour bloquer la voiture.",
+        step3_title:"Roulez", step3_desc:"Récupérez les clés et payez le reste sur place.",
+        filters:"Filtres", cat_title:"Catégorie", trans_title:"Boîte de vitesse", cars_found:"142 véhicules disponibles",
+        sort_price:"Moins cher", sort_rating:"Mieux notés", modal_title:"Confirmation de réservation",
+        stat1:"agences partenaires", stat2:"réservations réussies", stat3:"note moyenne", stat4:"villes couvertes",
+        popular:"Recherches populaires:", section_how_badge:"La méthode", section_featured:"Les plus réservés cette semaine",
+        section_featured_badge:"Véhicules à la une", see_all:"Voir tout →", view_all_cars:"Voir tous les véhicules",
+        why_badge:"Pourquoi LOCCOR ?", why_title:"Nos garanties",
+        testi_badge:"Avis clients", testi_title:"Ce qu'ils disent de nous",
+        fleet_title:"Notre Flotte", fleet_sub:"Choisissez parmi 142 véhicules dans 17 villes du Maroc",
+        apply_filters:"Appliquer les filtres", load_more:"Charger plus", price_range:"Prix par jour",
+        about_title:"À propos", contact_title:"Contactez-nous", footer_desc:"Plateforme marocaine 100% pour la location de voitures.",
+        partners_label:"Nos partenaires de confiance", step1_modal_title:"Vos coordonnées",
+        confirm_title:"Réservation confirmée ! 🎉", confirm_msg1:"Vous recevrez une confirmation par WhatsApp et Email dans 5 minutes.",
+        next_step:"Suivant →", back:"← Retour", close_btn:"Fermer", sort_new:"Les plus récents"
+    },
+    en: {
+        nav_home:"Home", nav_fleet:"Our Fleet", nav_admin:"Partner Area", nav_about:"About", nav_contact:"Contact",
+        btn_book_now:"Book Now", hero_badge:"🌟 #1 Platform in Morocco",
+        hero_title:"Travel Free,<br><span class='text-gold'>At the best price.</span>",
+        hero_subtitle:"Over 150 verified agencies · Instant booking · Free cancellation",
+        btn_search:"Search", how_it_works:"How it works?",
+        step1_title:"Choose", step1_desc:"Compare hundreds of cars from trusted agencies.",
+        step2_title:"Deposit", step2_desc:"Pay only 15% to secure your booking.",
+        step3_title:"Drive", step3_desc:"Pick up the keys and pay the rest on site.",
+        filters:"Filters", cat_title:"Category", trans_title:"Transmission", cars_found:"142 cars available",
+        sort_price:"Lowest Price", sort_rating:"Highest Rated", modal_title:"Booking Confirmation",
+        stat1:"partner agencies", stat2:"successful bookings", stat3:"average rating", stat4:"cities covered",
+        popular:"Popular searches:", section_how_badge:"The method", section_featured:"Most booked this week",
+        section_featured_badge:"Featured vehicles", see_all:"See all →", view_all_cars:"View all cars",
+        why_badge:"Why LOCCOR?", why_title:"Our guarantees",
+        testi_badge:"Customer reviews", testi_title:"What they say about us",
+        fleet_title:"Our Fleet", fleet_sub:"Choose from 142 cars in 17 Moroccan cities",
+        apply_filters:"Apply filters", load_more:"Load more", price_range:"Price per day",
+        about_title:"About Us", contact_title:"Contact Us", footer_desc:"100% Moroccan platform for car rental.",
+        partners_label:"Our trusted partners", step1_modal_title:"Your personal details",
+        confirm_title:"Booking confirmed! 🎉", confirm_msg1:"You will receive a confirmation via WhatsApp and Email within 5 minutes.",
+        next_step:"Next →", back:"← Back", close_btn:"Close", sort_new:"Newest first"
+    }
+};
+
+let currentLang = 'ar';
+
+function changeLanguage(lang) {
+    currentLang = lang;
+    document.getElementById('html-root').dir = (lang === 'ar') ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang] && i18n[lang][key]) el.innerHTML = i18n[lang][key];
+    });
+}
+
+// ── Navigation ────────────────────────────
+function navigateTo(pageId) {
+    document.querySelectorAll('.page-view').forEach(el => {
+        el.classList.add('hidden');
+        el.classList.remove('block');
+    });
+    const target = document.getElementById('page-' + pageId);
+    if (target) {
+        target.classList.remove('hidden');
+        target.classList.add('block');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+}
+
+function toggleMobileMenu() {
+    const m = document.getElementById('mobile-menu');
+    m.classList.toggle('hidden');
+}
+
+// ── Search ────────────────────────────────
+function setCity(city) {
+    document.getElementById('search-city').value = city;
+}
+
+function doSearch() {
+    const city = document.getElementById('search-city').value;
+    const from = document.getElementById('search-from').value;
+    const to   = document.getElementById('search-to').value;
+    const summary = document.getElementById('search-summary');
+    if (summary) {
+        let parts = [];
+        if (city) parts.push(city);
+        if (from) parts.push('من ' + from);
+        if (to)   parts.push('إلى ' + to);
+        summary.textContent = parts.join(' · ');
+    }
+    navigateTo('fleet');
+}
+
+// ── Login ─────────────────────────────────
+function checkAdmin() {
+    const user = document.getElementById('admin-user').value.trim();
+    const pass = document.getElementById('admin-pass').value;
+    const err  = document.getElementById('login-error');
+    if ((user === 'admin' || user === '') && pass === 'admin2026') {
+        err.classList.add('hidden');
+        document.getElementById('admin-pass').value = '';
+        document.getElementById('admin-user').value = '';
+        document.getElementById('admin-date').textContent = new Date().toLocaleDateString('fr-MA', {weekday:'long', day:'numeric', month:'long'});
+        navigateTo('admin-dashboard');
+    } else {
+        err.classList.remove('hidden');
+    }
+}
+
+// ── Admin tabs ────────────────────────────
+function showAdminTab(tab) {
+    document.querySelectorAll('[id^="admin-tab-"]').forEach(el => el.classList.add('hidden'));
+    document.getElementById('admin-tab-' + tab)?.classList.remove('hidden');
+    document.querySelectorAll('.sidebar-link').forEach(el => el.classList.remove('active'));
+    event.currentTarget.classList.add('active');
+}
+
+// ── Booking modal ─────────────────────────
+let selectedPayment = null;
+
+function openBooking(car, pricePerDay, totalPrice) {
+    document.getElementById('b-car-header').innerText = car;
+    // Compute deposit (15%)
+    const totalNum = parseInt(totalPrice.replace(/\D/g, '')) || 0;
+    const deposit  = Math.round(totalNum * 0.15);
+    document.getElementById('b-price-total').innerText = totalPrice;
+    document.getElementById('b-price').innerText = deposit + ' MAD';
+    document.getElementById('b-ref').innerText = 'Réf: LCC-2025-' + Math.random().toString(36).substr(2,6).toUpperCase();
+    document.getElementById('booking-modal').style.display = 'flex';
+    nextStep(1);
+    selectedPayment = null;
+    document.querySelectorAll('#step-2 button[onclick^="selectPayment"]').forEach(b => b.classList.remove('border-gold','bg-gold/10'));
+}
+
+function closeBooking() {
+    document.getElementById('booking-modal').style.display = 'none';
+}
+
+function nextStep(n) {
+    [1,2,3].forEach(i => {
+        document.getElementById('step-' + i).style.display = 'none';
+        document.getElementById('dot-' + i)?.classList.remove('active');
+    });
+    document.getElementById('step-' + n).style.display = 'block';
+    document.getElementById('dot-' + n)?.classList.add('active');
+}
+
+function validateStep1() {
+    const name  = document.getElementById('b-name').value.trim();
+    const phone = document.getElementById('b-phone').value.trim();
+    const err   = document.getElementById('step1-error');
+    if (!name || !phone) { err.classList.remove('hidden'); return; }
+    err.classList.add('hidden');
+    nextStep(2);
+}
+
+function selectPayment(btn, method) {
+    selectedPayment = method;
+    document.querySelectorAll('#step-2 button[onclick^="selectPayment"]').forEach(b => {
+        b.classList.remove('border-gold','bg-gold/10','text-gold');
+    });
+    btn.classList.add('border-gold','bg-gold/10','text-gold');
+}
+
+// ── Contact form ──────────────────────────
+function showContactSuccess() {
+    document.getElementById('contact-success').classList.remove('hidden');
+    setTimeout(() => document.getElementById('contact-success').classList.add('hidden'), 4000);
+}
+
+// ── Sticky header ─────────────────────────
+window.addEventListener('scroll', () => {
+    const h = document.getElementById('main-header');
+    if (window.scrollY > 60) h.classList.add('scrolled'); else h.classList.remove('scrolled');
+    const bt = document.getElementById('back-top');
+    if (window.scrollY > 400) { bt.style.opacity='1'; bt.style.pointerEvents='auto'; }
+    else { bt.style.opacity='0'; bt.style.pointerEvents='none'; }
+});
+
+// ── Init ──────────────────────────────────
+(function init() {
+    // Set default dates
+    const today = new Date();
+    const tomorrow = new Date(today); tomorrow.setDate(today.getDate()+1);
+    const nextWeek = new Date(today); nextWeek.setDate(today.getDate()+6);
+    const fmt = d => d.toISOString().split('T')[0];
+    document.getElementById('search-from').value = fmt(tomorrow);
+    document.getElementById('search-to').value   = fmt(nextWeek);
+    // Admin date
+    const ad = document.getElementById('admin-date');
+    if (ad) ad.textContent = new Date().toLocaleDateString('fr-MA', {weekday:'long', day:'numeric', month:'long'});
+})();
+</script>
+</body>
+</html>
